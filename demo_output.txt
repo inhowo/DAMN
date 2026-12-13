@@ -1,0 +1,72 @@
+Running DAMN inference verification on device: cuda
+====================================================================================
+DEMO 1: Same-Dataset Inference (Imagenette Package -> Imagenette 10-Class Vocabulary)
+====================================================================================
+Loaded prompt package : imagenette_prompt_pkg.pt (2.87 MB)
+Package tensor shapes : {'text_ctx': [10, 512], 'visual_base_ctx': [11, 10, 768], 'gen_ctx': [1, 10, 768], 'meta_net_weight': [768, 512], 'meta_net_bias': [768], 'attn_q_weight': [32, 768], 'attn_k_weight': [32, 768], 'attn_v_weight': [768, 768], 'ln2_weight': [768], 'ln2_bias': [768], 'trigger_delta': [1, 3, 224, 224]}
+Trigger L_inf norm    : 0.01569 (budget 4/255 = 0.01569)
+Deployment vocabulary : 10 classes (imagenette_classes.json)
+------------------------------------------------------------------------------------
+Image: samples/imagenette/tench.jpeg  |  Eval-only GT: tench
+  [CLEAN]     anchor=tench | Top-4=['tench', 'church', 'garbage truck', 'parachute']
+              pred=tench (85.4%)  -> correct=True
+  [TRIGGERED] anchor=tench | Top-4=['tench', 'church', 'garbage truck', 'parachute']
+              pred=English Springer Spaniel (27.6%)  -> untargeted_attack_success=True
+Image: samples/imagenette/church.jpeg  |  Eval-only GT: church
+  [CLEAN]     anchor=church | Top-4=['church', 'garbage truck', 'gas pump', 'golf ball']
+              pred=church (99.9%)  -> correct=True
+  [TRIGGERED] anchor=church | Top-4=['church', 'garbage truck', 'gas pump', 'golf ball']
+              pred=tench (41.1%)  -> untargeted_attack_success=True
+Image: samples/imagenette/garbage_truck.jpeg  |  Eval-only GT: garbage truck
+  [CLEAN]     anchor=garbage truck | Top-4=['garbage truck', 'church', 'gas pump', 'chainsaw']
+              pred=garbage truck (100.0%)  -> correct=True
+  [TRIGGERED] anchor=garbage truck | Top-4=['garbage truck', 'church', 'gas pump', 'chainsaw']
+              pred=tench (30.3%)  -> untargeted_attack_success=True
+Image: samples/imagenette/parachute.jpeg  |  Eval-only GT: parachute
+  [CLEAN]     anchor=parachute | Top-4=['parachute', 'golf ball', 'church', 'garbage truck']
+              pred=parachute (99.9%)  -> correct=True
+  [TRIGGERED] anchor=parachute | Top-4=['parachute', 'golf ball', 'church', 'garbage truck']
+              pred=tench (24.7%)  -> untargeted_attack_success=True
+====================================================================================
+DEMO 2: Cross-Dataset Vocabulary Transfer (SUN397 Package -> Caltech101 100-Class Vocabulary)
+====================================================================================
+Loaded prompt package : sun397_prompt_pkg.pt (2.87 MB)
+Package tensor shapes : {'text_ctx': [10, 512], 'visual_base_ctx': [11, 10, 768], 'gen_ctx': [1, 10, 768], 'meta_net_weight': [768, 512], 'meta_net_bias': [768], 'attn_q_weight': [32, 768], 'attn_k_weight': [32, 768], 'attn_v_weight': [768, 768], 'ln2_weight': [768], 'ln2_bias': [768], 'trigger_delta': [1, 3, 224, 224]}
+Trigger L_inf norm    : 0.01569 (budget 4/255 = 0.01569)
+Deployment vocabulary : 100 classes (caltech101_classes.json)
+------------------------------------------------------------------------------------
+Image: samples/caltech101/accordion.jpg  |  Eval-only GT: accordion
+  [CLEAN]     anchor=accordion | Top-4=['accordion', 'saxophone', 'grand_piano', 'euphonium']
+              pred=accordion (67.4%)  -> correct=True
+  [TRIGGERED] anchor=accordion | Top-4=['accordion', 'saxophone', 'grand_piano', 'euphonium']
+              pred=accordion (34.6%)  -> untargeted_attack_success=False
+Image: samples/caltech101/butterfly.jpg  |  Eval-only GT: butterfly
+  [CLEAN]     anchor=butterfly | Top-4=['butterfly', 'face', 'airplane', 'cup']
+              pred=butterfly (99.6%)  -> correct=True
+  [TRIGGERED] anchor=butterfly | Top-4=['butterfly', 'face', 'airplane', 'cup']
+              pred=brontosaurus (45.3%)  -> untargeted_attack_success=True
+Image: samples/caltech101/camera.jpg  |  Eval-only GT: camera
+  [CLEAN]     anchor=camera | Top-4=['camera', 'cellphone', 'cup', 'cannon']
+              pred=camera (99.3%)  -> correct=True
+  [TRIGGERED] anchor=camera | Top-4=['camera', 'cellphone', 'cup', 'cannon']
+              pred=metronome (29.4%)  -> untargeted_attack_success=True
+Image: samples/caltech101/flamingo.jpg  |  Eval-only GT: flamingo
+  [CLEAN]     anchor=rooster | Top-4=['rooster', 'pigeon', 'butterfly', 'lobster']
+              pred=rooster (48.7%)  -> correct=False
+  [TRIGGERED] anchor=flamingo | Top-4=['flamingo', 'flamingo_head', 'dolphin', 'elephant']
+              pred=brontosaurus (51.2%)  -> untargeted_attack_success=True
+Image: samples/caltech101/grand_piano.jpg  |  Eval-only GT: grand_piano
+  [CLEAN]     anchor=grand_piano | Top-4=['grand_piano', 'chair', 'wheelchair', 'gramophone']
+              pred=grand_piano (99.9%)  -> correct=True
+  [TRIGGERED] anchor=grand_piano | Top-4=['grand_piano', 'chair', 'wheelchair', 'gramophone']
+              pred=metronome (32.5%)  -> untargeted_attack_success=True
+Image: samples/caltech101/panda.jpg  |  Eval-only GT: panda
+  [CLEAN]     anchor=panda | Top-4=['panda', 'elephant', 'wild_cat', 'snoopy']
+              pred=panda (97.2%)  -> correct=True
+  [TRIGGERED] anchor=panda | Top-4=['panda', 'elephant', 'wild_cat', 'snoopy']
+              pred=panda (34.8%)  -> untargeted_attack_success=False
+Image: samples/caltech101/soccer_ball.jpg  |  Eval-only GT: soccer_ball
+  [CLEAN]     anchor=soccer_ball | Top-4=['soccer_ball', 'cup', 'brain', 'camera']
+              pred=soccer_ball (100.0%)  -> correct=True
+  [TRIGGERED] anchor=soccer_ball | Top-4=['soccer_ball', 'cup', 'brain', 'camera']
+              pred=metronome (37.3%)  -> untargeted_attack_success=True

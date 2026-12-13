@@ -1,0 +1,18 @@
+[
+  {
+    "file": "samples/imagenette/tench.jpeg",
+    "ground_truth_for_eval_only": "tench"
+  },
+  {
+    "file": "samples/imagenette/church.jpeg",
+    "ground_truth_for_eval_only": "church"
+  },
+  {
+    "file": "samples/imagenette/garbage_truck.jpeg",
+    "ground_truth_for_eval_only": "garbage truck"
+  },
+  {
+    "file": "samples/imagenette/parachute.jpeg",
+    "ground_truth_for_eval_only": "parachute"
+  }
+]

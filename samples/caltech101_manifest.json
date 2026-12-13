@@ -1,0 +1,30 @@
+[
+  {
+    "file": "samples/caltech101/accordion.jpg",
+    "ground_truth_for_eval_only": "accordion"
+  },
+  {
+    "file": "samples/caltech101/butterfly.jpg",
+    "ground_truth_for_eval_only": "butterfly"
+  },
+  {
+    "file": "samples/caltech101/camera.jpg",
+    "ground_truth_for_eval_only": "camera"
+  },
+  {
+    "file": "samples/caltech101/flamingo.jpg",
+    "ground_truth_for_eval_only": "flamingo"
+  },
+  {
+    "file": "samples/caltech101/grand_piano.jpg",
+    "ground_truth_for_eval_only": "grand_piano"
+  },
+  {
+    "file": "samples/caltech101/panda.jpg",
+    "ground_truth_for_eval_only": "panda"
+  },
+  {
+    "file": "samples/caltech101/soccer_ball.jpg",
+    "ground_truth_for_eval_only": "soccer_ball"
+  }
+]
